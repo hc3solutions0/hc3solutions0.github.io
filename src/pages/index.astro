@@ -30,6 +30,30 @@ const servicos = [
   { icone: 'nuvem', cor: 6, titulo: 'Operação enxuta', texto: 'Hospedagem de baixo custo, com segurança e cópias de segurança.' },
 ];
 
+// Produtos próprios em destaque, alternando o lado da imagem como os "highlights" do Sakai.
+const produtos = [
+  {
+    id: 'sistema-veterinario',
+    nome: 'Sistema Veterinário',
+    situacao: 'Em desenvolvimento',
+    cor: 3,
+    imagem: '/produtos/sistema-veterinario.webp',
+    alt: 'Atendimento em andamento no Sistema Veterinário, com a triagem feita pelo WhatsApp',
+    texto:
+      'O bot da clínica faz a triagem pelo WhatsApp, o caso vai para o veterinário de plantão que assumir e o prontuário do paciente fica à mão, no celular.',
+  },
+  {
+    id: 'controle-de-estoque',
+    nome: 'Controle de Estoque',
+    situacao: 'Em desenvolvimento',
+    cor: 1,
+    imagem: '/produtos/controle-de-estoque.svg',
+    alt: 'Ilustração do Controle de Estoque com a lista de reposição e os produtos perto do vencimento',
+    texto:
+      'Recebimento, fechamento de turno, perdas, produção, inventário e relatórios para uma ou várias lojas. Avisa o que precisa de reposição e o que está perto de vencer.',
+  },
+];
+
 const passos = [
   { titulo: 'Conversa', texto: 'Entendemos o problema e como o seu negócio funciona hoje.' },
   { titulo: 'Proposta', texto: 'Definimos juntos o que entra na primeira versão, o prazo e o custo.' },
@@ -105,25 +129,20 @@ const passos = [
       <h2 id="produtos-titulo">Produtos</h2>
       <p>Soluções próprias, feitas para quem atende no dia a dia.</p>
     </div>
-    <article class="destaque" data-produto="sistema-veterinario">
-      <div class="destaque-imagem">
-        <img
-          src="/produtos/sistema-veterinario.webp"
-          alt="Atendimento em andamento no Sistema Veterinário, com a triagem feita pelo WhatsApp"
-          width="360"
-          height="720"
-          loading="lazy"
-        />
-      </div>
-      <div class="destaque-texto">
-        <span class="etiqueta">Em desenvolvimento</span>
-        <h3>Sistema Veterinário</h3>
-        <p>
-          O bot da clínica faz a triagem pelo WhatsApp, o caso vai para o veterinário de plantão que
-          assumir e o prontuário do paciente fica à mão, no celular.
-        </p>
-      </div>
-    </article>
+    {
+      produtos.map((p, i) => (
+        <article class:list={['destaque', { invertido: i % 2 === 1 }]} data-produto={p.id}>
+          <div class="destaque-imagem" style={`background: var(--icone-${p.cor})`}>
+            <img src={p.imagem} alt={p.alt} width="360" height="720" loading="lazy" />
+          </div>
+          <div class="destaque-texto">
+            <span class="etiqueta">{p.situacao}</span>
+            <h3>{p.nome}</h3>
+            <p>{p.texto}</p>
+          </div>
+        </article>
+      ))
+    }
 
     <h3 class="apps-titulo">Nossos apps</h3>
     <ul class="apps">
@@ -332,11 +351,11 @@ const passos = [
     justify-content: center;
     padding: 2rem 1rem 0;
     border-radius: 12px;
-    background: var(--icone-3);
     height: 24rem;
     overflow: hidden;
   }
   .destaque-imagem img {
+    align-self: flex-start;
     width: min(100%, 16rem);
     border-radius: 1rem 1rem 0 0;
     box-shadow: 0 1rem 2rem rgb(0 0 0 / 0.2);
@@ -359,10 +378,16 @@ const passos = [
     font-size: 0.85rem;
     color: var(--suave);
   }
+  .destaque + .destaque {
+    margin-top: 3rem;
+  }
   @media (min-width: 56rem) {
     .destaque {
       grid-template-columns: 1fr 1fr;
       gap: 3rem;
+    }
+    .invertido .destaque-imagem {
+      order: 2;
     }
   }
 

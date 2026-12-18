@@ -101,7 +101,7 @@ A Play Store exige que cada app tenha uma política de privacidade numa URL púb
 **Acceptance Criteria**:
 
 1. The rodapé de todas as páginas SHALL mostrar razão social, CNPJ, endereço, cidade/UF e e-mail, iguais ao cartão CNPJ e ao cadastro na Meta; sem telefone (decisão do usuário, 2026-12-17: o número não vai para a página). (SITE-10)
-2. The página inicial SHALL ter as seções Serviços, Produtos (com o Sistema Veterinário em destaque e a lista de apps), Como trabalhamos e Contato, além do topo com "Fale conosco" e do "Sobre"; sem depoimentos, logos de clientes ou números que não sejam verdade. (SITE-11)
+2. The página inicial SHALL ter as seções Serviços, Produtos (com o Sistema Veterinário e o Controle de Estoque em destaque e a lista de apps), Como trabalhamos e Contato, além do topo com "Fale conosco" e do "Sobre"; sem depoimentos, logos de clientes ou números que não sejam verdade. (SITE-11)
 3. IF algum dado da empresa ainda estiver como "A PREENCHER" THEN `npm test` SHALL falhar e o site não SHALL ser publicado. (SITE-12)
 
 **Independent Test**: Abrir a página inicial no celular e no computador, nos temas claro e escuro, e ler os dados legais no rodapé.

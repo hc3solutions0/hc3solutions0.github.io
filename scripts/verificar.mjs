@@ -191,9 +191,9 @@ function verificarSiteReal() {
   // SITE-11: seções da página inicial da software house.
   checar(
     'SITE-11 página inicial com serviços, produtos, como trabalhamos e contato',
-    ['id="servicos"', 'id="produtos"', 'id="como-trabalhamos"', 'id="contato"', 'data-produto="sistema-veterinario"'].every(
+    ['id="servicos"', 'id="produtos"', 'id="como-trabalhamos"', 'id="contato"', 'data-produto="sistema-veterinario"', 'data-produto="controle-de-estoque"'].every(
       (marca) => inicioHtml.includes(marca),
-    ) && ['Serviços', 'Sistema Veterinário', 'Como trabalhamos', 'Fale conosco'].every((trecho) => inicio.includes(trecho)),
+    ) && ['Serviços', 'Sistema Veterinário', 'Controle de Estoque', 'Como trabalhamos', 'Fale conosco'].every((trecho) => inicio.includes(trecho)),
     'falta alguma seção da página inicial',
   );
 

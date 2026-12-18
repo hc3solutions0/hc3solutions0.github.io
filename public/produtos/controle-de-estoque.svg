@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 720" width="360" height="720" role="img" aria-labelledby="t">
+  <title id="t">Ilustração do Controle de Estoque: saldo por produto e lista de reposição</title>
+  <rect width="360" height="720" fill="#f7f8fb"/>
+  <rect width="360" height="64" fill="#ffffff"/>
+  <rect x="20" y="20" width="24" height="3" rx="1.5" fill="#5a6275"/><rect x="20" y="28" width="24" height="3" rx="1.5" fill="#5a6275"/><rect x="20" y="36" width="24" height="3" rx="1.5" fill="#5a6275"/>
+  <rect x="64" y="14" width="36" height="36" rx="9" fill="#7c3aed"/>
+  <path d="M74 38v-10l8-5 8 5v10z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="24" y="110" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#1b1f2a">Reposição</text>
+  <text x="24" y="134" font-family="system-ui, sans-serif" font-size="13" fill="#5a6275">Produtos no estoque mínimo</text>
+  <g font-family="system-ui, sans-serif">
+    <rect x="20" y="152" width="320" height="84" rx="12" fill="#fff" stroke="#dfe3ec"/>
+    <text x="36" y="180" font-size="15" font-weight="600" fill="#1b1f2a">Açaí tradicional · balde</text>
+    <rect x="36" y="196" width="220" height="10" rx="5" fill="#dfe3ec"/><rect x="36" y="196" width="40" height="10" rx="5" fill="#dc2626"/>
+    <text x="268" y="206" font-size="13" fill="#5a6275">2 de 10</text>
+    <rect x="20" y="248" width="320" height="84" rx="12" fill="#fff" stroke="#dfe3ec"/>
+    <text x="36" y="276" font-size="15" font-weight="600" fill="#1b1f2a">Leite condensado · caixa</text>
+    <rect x="36" y="292" width="220" height="10" rx="5" fill="#dfe3ec"/><rect x="36" y="292" width="66" height="10" rx="5" fill="#d97706"/>
+    <text x="268" y="302" font-size="13" fill="#5a6275">3 de 10</text>
+    <rect x="20" y="344" width="320" height="84" rx="12" fill="#fff" stroke="#dfe3ec"/>
+    <text x="36" y="372" font-size="15" font-weight="600" fill="#1b1f2a">Granola · pacote</text>
+    <rect x="36" y="388" width="220" height="10" rx="5" fill="#dfe3ec"/><rect x="36" y="388" width="88" height="10" rx="5" fill="#d97706"/>
+    <text x="268" y="398" font-size="13" fill="#5a6275">4 de 10</text>
+    <text x="24" y="476" font-size="22" font-weight="700" fill="#1b1f2a">Vencendo</text>
+    <rect x="20" y="494" width="320" height="64" rx="12" fill="#fff" stroke="#dfe3ec"/>
+    <text x="36" y="532" font-size="15" font-weight="600" fill="#1b1f2a">Creme de cupuaçu</text>
+    <rect x="236" y="512" width="88" height="28" rx="14" fill="#fde7a5"/>
+    <text x="280" y="531" font-size="13" text-anchor="middle" fill="#1b1f2a">em 3 dias</text>
+    <rect x="20" y="570" width="320" height="64" rx="12" fill="#fff" stroke="#dfe3ec"/>
+    <text x="36" y="608" font-size="15" font-weight="600" fill="#1b1f2a">Leite em pó</text>
+    <rect x="236" y="588" width="88" height="28" rx="14" fill="#fde7a5"/>
+    <text x="280" y="607" font-size="13" text-anchor="middle" fill="#1b1f2a">em 5 dias</text>
+    <rect x="20" y="652" width="320" height="48" rx="24" fill="#7c3aed"/>
+    <text x="180" y="682" font-size="16" font-weight="600" text-anchor="middle" fill="#fff">Registrar recebimento</text>
+  </g>
+</svg>
