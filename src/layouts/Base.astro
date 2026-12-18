@@ -1,15 +1,29 @@
 ---
-// Moldura de todas as páginas: cabeçalho, conteúdo e rodapé com o contato. Sem fontes, scripts
-// nem imagens de terceiros (SITE-05).
+// Moldura de todas as páginas: topo com o menu, conteúdo e rodapé com os links, o contato e os
+// dados legais da empresa (SITE-10). Sem fontes, scripts nem imagens de terceiros (SITE-05).
+// O visual segue a landing do Sakai (PrimeTek, licença MIT; ver THIRD_PARTY_NOTICES.md).
+import { getCollection } from 'astro:content';
+
 import { EMPRESA } from '../empresa';
 
 interface Props {
   titulo: string;
   descricao: string;
+  /** Página inicial: as seções ocupam a largura toda e cuidam das próprias margens. */
+  larga?: boolean;
 }
 
-const { titulo, descricao } = Astro.props;
+const { titulo, descricao, larga = false } = Astro.props;
 const ano = new Date().getFullYear();
+const apps = (await getCollection('apps')).sort(
+  (a, b) => a.data.ordem - b.data.ordem || a.data.nome.localeCompare(b.data.nome, 'pt-BR'),
+);
+const menu = [
+  { href: '/#servicos', texto: 'Serviços' },
+  { href: '/#produtos', texto: 'Produtos' },
+  { href: '/#como-trabalhamos', texto: 'Como trabalhamos' },
+  { href: '/#contato', texto: 'Contato' },
+];
 ---
 
 <!doctype html>
@@ -23,19 +37,64 @@ const ano = new Date().getFullYear();
     <title>{titulo}</title>
   </head>
   <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
     <header class="topo">
-      <a class="marca" href="/">
-        <img src="/favicon.svg" alt="" width="32" height="32" />
-        <span>{EMPRESA.nome}</span>
-      </a>
+      <div class="topo-interno">
+        <a class="marca" href="/">
+          <img src="/favicon.svg" alt="" width="32" height="32" />
+          <span>{EMPRESA.nome}</span>
+        </a>
+        <nav class="menu-largo" aria-label="Principal">
+          <ul>
+            {menu.map((item) => <li><a href={item.href}>{item.texto}</a></li>)}
+          </ul>
+        </nav>
+        <a class="botao botao-topo" href="/#contato">Fale conosco</a>
+        <details class="menu-curto">
+          <summary>Menu</summary>
+          <nav aria-label="Principal (celular)">
+            <ul>
+              {menu.map((item) => <li><a href={item.href}>{item.texto}</a></li>)}
+            </ul>
+          </nav>
+        </details>
+      </div>
     </header>
-    <main>
+    <main id="conteudo" class:list={[{ estreito: !larga }]}>
       <slot />
     </main>
     <footer class="rodape">
-      <p>
-        © {ano}
-        {EMPRESA.nome} · Contato: <a href={`mailto:${EMPRESA.email}`}>{EMPRESA.email}</a>
+      <div class="rodape-colunas">
+        <div>
+          <a class="marca" href="/">
+            <img src="/favicon.svg" alt="" width="32" height="32" />
+            <span>{EMPRESA.nome}</span>
+          </a>
+        </div>
+        <nav aria-labelledby="rodape-empresa">
+          <h2 id="rodape-empresa">Empresa</h2>
+          <ul>
+            <li><a href="/#sobre">Sobre</a></li>
+            <li><a href="/#servicos">Serviços</a></li>
+            <li><a href="/#como-trabalhamos">Como trabalhamos</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="rodape-legal">
+          <h2 id="rodape-legal">Políticas de privacidade</h2>
+          <ul>
+            {apps.map((app) => <li><a href={`/${app.id}/privacidade`}>{app.data.nome}</a></li>)}
+          </ul>
+        </nav>
+        <div>
+          <h2>Contato</h2>
+          <ul>
+            <li><a href={`mailto:${EMPRESA.email}`}>{EMPRESA.email}</a></li>
+            <li>{EMPRESA.telefone}</li>
+          </ul>
+        </div>
+      </div>
+      <p class="dados-legais" data-dados-legais>
+        © {ano} {EMPRESA.razaoSocial} · CNPJ {EMPRESA.cnpj} · {EMPRESA.endereco}, {EMPRESA.cidade}
       </p>
     </footer>
   </body>
@@ -50,6 +109,17 @@ const ano = new Date().getFullYear();
     --borda: #dfe3ec;
     --destaque: #1f5fd1;
     --destaque-texto: #ffffff;
+    --heroi: linear-gradient(0deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.2)),
+      radial-gradient(77.36% 256.97% at 77.36% 57.52%, #eeefaf 0%, #c3e3fa 100%);
+    --faixa: linear-gradient(0deg, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.6)),
+      radial-gradient(77.36% 256.97% at 77.36% 57.52%, #efe1af 0%, #c3dcfa 100%);
+    --icone-1: #fde7a5;
+    --icone-2: #c3ecf3;
+    --icone-3: #dcd3fb;
+    --icone-4: #c9f0d6;
+    --icone-5: #fbd3c3;
+    --icone-6: #c9dbfb;
+    --icone-traco: #1b1f2a;
     color-scheme: light dark;
   }
   @media (prefers-color-scheme: dark) {
@@ -61,6 +131,15 @@ const ano = new Date().getFullYear();
       --borda: #2b3140;
       --destaque: #7fa8ff;
       --destaque-texto: #0d1220;
+      --heroi: radial-gradient(77.36% 256.97% at 77.36% 57.52%, #2f3220 0%, #142a40 100%);
+      --faixa: radial-gradient(77.36% 256.97% at 77.36% 57.52%, #322a1a 0%, #16263d 100%);
+      --icone-1: #4a3f17;
+      --icone-2: #163f47;
+      --icone-3: #2e2752;
+      --icone-4: #173d26;
+      --icone-5: #4a2a1d;
+      --icone-6: #1b2f55;
+      --icone-traco: #e8ebf2;
     }
   }
   * {
@@ -68,6 +147,12 @@ const ano = new Date().getFullYear();
   }
   html {
     -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
   body {
     margin: 0;
@@ -80,16 +165,53 @@ const ano = new Date().getFullYear();
   a {
     color: var(--destaque);
   }
-  main,
-  .topo,
-  .rodape {
-    max-width: 960px;
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+  :focus-visible {
+    outline: 3px solid var(--destaque);
+    outline-offset: 2px;
+  }
+  .pular {
+    position: absolute;
+    left: -999rem;
+  }
+  .pular:focus {
+    left: 1rem;
+    top: 1rem;
+    z-index: 10;
+    padding: 0.5rem 1rem;
+    background: var(--superficie);
+  }
+  .botao {
+    display: inline-block;
+    padding: 0.6rem 1.4rem;
+    border-radius: 999px;
+    background: var(--destaque);
+    color: var(--destaque-texto);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .botao:hover {
+    filter: brightness(1.1);
+  }
+  .estreito {
+    max-width: 60rem;
     margin: 0 auto;
-    padding: 0 16px;
+    padding: 0 1rem;
   }
   .topo {
-    padding-top: 20px;
-    padding-bottom: 20px;
+    background: var(--superficie);
+    border-bottom: 1px solid var(--borda);
+  }
+  .topo-interno {
+    max-width: 75rem;
+    margin: 0 auto;
+    padding: 0.9rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
   }
   .marca {
     display: inline-flex;
@@ -100,12 +222,93 @@ const ano = new Date().getFullYear();
     font-size: 1.15rem;
     text-decoration: none;
   }
+  .topo nav ul,
+  .rodape ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .menu-largo {
+    margin-left: auto;
+  }
+  .menu-largo ul {
+    display: flex;
+    gap: 1.5rem;
+  }
+  .menu-largo a,
+  .menu-curto a {
+    color: var(--texto);
+    text-decoration: none;
+  }
+  .menu-largo a:hover,
+  .menu-curto a:hover {
+    color: var(--destaque);
+  }
+  .menu-curto {
+    display: none;
+    margin-left: auto;
+    position: relative;
+  }
+  .menu-curto summary {
+    cursor: pointer;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--borda);
+    border-radius: 999px;
+  }
+  .menu-curto nav {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.5rem);
+    min-width: 12rem;
+    padding: 0.75rem 1rem;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    z-index: 5;
+  }
+  .menu-curto li + li {
+    margin-top: 0.5rem;
+  }
+  @media (max-width: 52rem) {
+    .menu-largo,
+    .botao-topo {
+      display: none;
+    }
+    .menu-curto {
+      display: block;
+    }
+  }
   .rodape {
-    margin-top: 48px;
-    padding-top: 16px;
-    padding-bottom: 32px;
+    margin-top: 3rem;
+    background: var(--superficie);
     border-top: 1px solid var(--borda);
     color: var(--suave);
-    font-size: 0.9rem;
+    font-size: 0.95rem;
+  }
+  .rodape-colunas {
+    max-width: 75rem;
+    margin: 0 auto;
+    padding: 2.5rem 1rem 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 2rem;
+  }
+  .rodape h2 {
+    font-size: 1.05rem;
+    color: var(--texto);
+    margin: 0 0 0.75rem;
+  }
+  .rodape li + li {
+    margin-top: 0.4rem;
+  }
+  .rodape a {
+    color: var(--suave);
+  }
+  .dados-legais {
+    max-width: 75rem;
+    margin: 0 auto;
+    padding: 1rem 1rem 2rem;
+    border-top: 1px solid var(--borda);
+    font-size: 0.85rem;
   }
 </style>

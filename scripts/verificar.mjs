@@ -173,6 +173,33 @@ function verificarSiteReal() {
       /<a href="\/">Voltar para a página inicial<\/a>/.test(pagina404),
     '404.html ausente ou sem link para /',
   );
+  // SITE-10: dados legais do cartão CNPJ no rodapé de todas as páginas.
+  const empresa = readFileSync(join(RAIZ, 'src', 'empresa.ts'), 'utf8');
+  const campo = (nome) => empresa.match(new RegExp(`${nome}: '([^']+)'`))?.[1] ?? '';
+  const legais = ['razaoSocial', 'cnpj', 'endereco', 'cidade', 'telefone', 'email'].map(campo);
+  const paginas = arquivosHtml(dist);
+  const semLegais = paginas.filter((arquivo) => {
+    const rodape = texto(ler(dist, arquivo).match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? '');
+    return legais.some((valor) => valor === '' || !rodape.includes(valor));
+  });
+  checar(
+    'SITE-10 rodapé de todas as páginas com razão social, CNPJ, endereço, telefone e e-mail',
+    paginas.length > 0 && semLegais.length === 0,
+    `sem os dados legais: ${semLegais.join(', ') || 'campo vazio em src/empresa.ts'}`,
+  );
+
+  // SITE-11: seções da página inicial da software house.
+  checar(
+    'SITE-11 página inicial com serviços, produtos, como trabalhamos e contato',
+    ['id="servicos"', 'id="produtos"', 'id="como-trabalhamos"', 'id="contato"', 'data-produto="sistema-veterinario"'].every(
+      (marca) => inicioHtml.includes(marca),
+    ) && ['Serviços', 'Sistema Veterinário', 'Como trabalhamos', 'Fale conosco'].every((trecho) => inicio.includes(trecho)),
+    'falta alguma seção da página inicial',
+  );
+
+  // SITE-12: nenhum dado pendente chega ao site publicado.
+  const pendentes = paginas.filter((arquivo) => ler(dist, arquivo).includes('A PREENCHER'));
+  checar('SITE-12 nenhum "A PREENCHER" nas páginas geradas', pendentes.length === 0, `pendente em: ${pendentes.join(', ')}`);
 }
 
 const APP_PUBLICADO = `---

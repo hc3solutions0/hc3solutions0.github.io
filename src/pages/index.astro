@@ -1,5 +1,7 @@
 ---
-// Página inicial: "Sobre" e um cartão por app (SITE-03, SITE-04).
+// Página inicial da software house (SITE-03, SITE-04, SITE-11), no layout da landing do Sakai
+// (PrimeTek, MIT): topo com degradê, cards de serviços, destaque de produto, passos e chamada final.
+// Sem depoimentos, logos de clientes nem números: só o que é verdade sobre a empresa.
 import { getCollection } from 'astro:content';
 
 import Base from '../layouts/Base.astro';
@@ -8,14 +10,67 @@ import { EMPRESA } from '../empresa';
 const apps = (await getCollection('apps')).sort(
   (a, b) => a.data.ordem - b.data.ordem || a.data.nome.localeCompare(b.data.nome, 'pt-BR'),
 );
+
+// Ícones de traço (24×24), desenhados aqui: nada de fonte de ícones externa (SITE-05).
+const ICONES: Record<string, string> = {
+  celular: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+  web: '<rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/>',
+  conversa: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+  integracao: '<path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0z"/><path d="M12 16v5"/>',
+  acesso: '<circle cx="12" cy="4.5" r="1.8"/><path d="M5 8l7 1.5L19 8M12 9.5V15M9 21l3-6 3 6"/>',
+  nuvem: '<path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9.5a4.3 4.3 0 0 1-.5 8.5z"/>',
+};
+
+const servicos = [
+  { icone: 'celular', cor: 1, titulo: 'Aplicativos Android', texto: 'Apps leves para o dia a dia, publicados na Google Play.' },
+  { icone: 'web', cor: 2, titulo: 'Sistemas web', texto: 'Sistemas que abrem no navegador do celular e do computador e podem ser instalados como app.' },
+  { icone: 'conversa', cor: 3, titulo: 'Automação com WhatsApp', texto: 'Bots na API oficial da Meta que atendem, organizam pedidos e chamam a pessoa certa.' },
+  { icone: 'integracao', cor: 4, titulo: 'Integrações', texto: 'Conectamos o seu sistema a outros serviços e organizamos os seus dados.' },
+  { icone: 'acesso', cor: 5, titulo: 'Acessibilidade', texto: 'Telas pensadas para todas as pessoas, seguindo as diretrizes WCAG.' },
+  { icone: 'nuvem', cor: 6, titulo: 'Operação enxuta', texto: 'Hospedagem de baixo custo, com segurança e cópias de segurança.' },
+];
+
+const passos = [
+  { titulo: 'Conversa', texto: 'Entendemos o problema e como o seu negócio funciona hoje.' },
+  { titulo: 'Proposta', texto: 'Definimos juntos o que entra na primeira versão, o prazo e o custo.' },
+  { titulo: 'Desenvolvimento', texto: 'Entregas curtas e testadas, que você valida a cada etapa.' },
+  { titulo: 'Entrega e suporte', texto: 'Colocamos no ar e acompanhamos o uso no dia a dia.' },
+];
 ---
 
 <Base
-  titulo={EMPRESA.nome}
-  descricao="Aplicativos simples e práticos que resolvem pequenos problemas do dia a dia."
+  titulo={`${EMPRESA.nome} · Software sob medida`}
+  descricao="Aplicativos, sistemas web e automação com WhatsApp para pequenos negócios."
+  larga
 >
-  <section class="sobre" aria-labelledby="sobre">
-    <h1 id="sobre">Sobre</h1>
+  <section class="heroi" aria-labelledby="heroi-titulo">
+    <div class="heroi-texto">
+      <h1 id="heroi-titulo">
+        <span class="leve">Software sob medida</span> para pequenos negócios
+      </h1>
+      <p>
+        Aplicativos, sistemas web e automação com WhatsApp que resolvem problemas reais do dia a
+        dia, com custo justo.
+      </p>
+      <div class="acoes">
+        <a class="botao" href="#contato">Fale conosco</a>
+        <a class="botao botao-contorno" href="#produtos">Conheça os produtos</a>
+      </div>
+    </div>
+    <div class="heroi-imagem">
+      <div class="celular">
+        <img
+          src="/produtos/sistema-veterinario.webp"
+          alt="Tela de atendimento do Sistema Veterinário no celular"
+          width="360"
+          height="720"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre" class="secao sobre" aria-labelledby="sobre-titulo">
+    <h2 id="sobre-titulo">Sobre</h2>
     <p>
       Desenvolvemos aplicativos focados em resolver pequenos problemas do dia a dia de forma simples
       e direta. Cada app nasce de uma necessidade real, como organizar o trabalho, registrar
@@ -23,15 +78,61 @@ const apps = (await getCollection('apps')).sort(
     </p>
   </section>
 
-  <section aria-labelledby="apps">
-    <h2 id="apps">Nossos apps</h2>
+  <section id="servicos" class="secao" aria-labelledby="servicos-titulo">
+    <div class="cabecalho">
+      <h2 id="servicos-titulo">Serviços</h2>
+      <p>Do aplicativo no celular ao atendimento no WhatsApp.</p>
+    </div>
+    <ul class="cards">
+      {
+        servicos.map((s) => (
+          <li class="card-borda">
+            <div class="card">
+              <span class="icone" style={`background: var(--icone-${s.cor})`}>
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" set:html={ICONES[s.icone]} />
+              </span>
+              <h3>{s.titulo}</h3>
+              <p>{s.texto}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section id="produtos" class="secao" aria-labelledby="produtos-titulo">
+    <div class="cabecalho">
+      <h2 id="produtos-titulo">Produtos</h2>
+      <p>Soluções próprias, feitas para quem atende no dia a dia.</p>
+    </div>
+    <article class="destaque" data-produto="sistema-veterinario">
+      <div class="destaque-imagem">
+        <img
+          src="/produtos/sistema-veterinario.webp"
+          alt="Atendimento em andamento no Sistema Veterinário, com a triagem feita pelo WhatsApp"
+          width="360"
+          height="720"
+          loading="lazy"
+        />
+      </div>
+      <div class="destaque-texto">
+        <span class="etiqueta">Em desenvolvimento</span>
+        <h3>Sistema Veterinário</h3>
+        <p>
+          O bot da clínica faz a triagem pelo WhatsApp, o caso vai para o veterinário de plantão que
+          assumir e o prontuário do paciente fica à mão, no celular.
+        </p>
+      </div>
+    </article>
+
+    <h3 class="apps-titulo">Nossos apps</h3>
     <ul class="apps">
       {
         apps.map((app) => (
           <li class="app" data-app={app.id}>
             <img src={app.data.icone} alt="" width="56" height="56" />
             <div>
-              <h3>{app.data.nome}</h3>
+              <h4>{app.data.nome}</h4>
               <p>{app.data.frase}</p>
               <p class="links">
                 {app.data.loja ? (
@@ -49,24 +150,232 @@ const apps = (await getCollection('apps')).sort(
       }
     </ul>
   </section>
+
+  <section id="como-trabalhamos" class="secao" aria-labelledby="passos-titulo">
+    <div class="cabecalho">
+      <h2 id="passos-titulo">Como trabalhamos</h2>
+      <p>Um caminho curto, com você validando cada passo.</p>
+    </div>
+    <ol class="passos">
+      {
+        passos.map((p) => (
+          <li>
+            <h3>{p.titulo}</h3>
+            <p>{p.texto}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section id="contato" class="secao" aria-labelledby="contato-titulo">
+    <div class="faixa">
+      <h2 id="contato-titulo">Vamos conversar sobre o seu projeto?</h2>
+      <p>Conte o que você precisa. Respondemos por e-mail ou WhatsApp.</p>
+      <div class="acoes">
+        <a class="botao" href={`mailto:${EMPRESA.email}`}>{EMPRESA.email}</a>
+        <span class="telefone">{EMPRESA.telefone}</span>
+      </div>
+    </div>
+  </section>
 </Base>
 
 <style>
-  .sobre {
-    padding: 24px 0 8px;
+  .heroi {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: center;
+    padding: 3rem 1.5rem 0;
+    background: var(--heroi);
+    clip-path: ellipse(150% 87% at 93% 13%);
+    overflow: hidden;
   }
-  h1 {
-    font-size: 2rem;
-    margin: 0 0 8px;
+  .heroi-texto {
+    max-width: 38rem;
+    justify-self: center;
   }
-  .sobre p {
-    max-width: 640px;
+  .heroi h1 {
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    line-height: 1.15;
+    margin: 0 0 1rem;
+  }
+  .leve {
+    display: block;
+    font-weight: 300;
+  }
+  .heroi p {
+    font-size: 1.25rem;
     color: var(--suave);
-    font-size: 1.1rem;
+    margin: 0 0 1.5rem;
+  }
+  .acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+  }
+  .botao-contorno {
+    background: transparent;
+    color: var(--texto);
+    border: 2px solid var(--texto);
+  }
+  .heroi-imagem {
+    display: flex;
+    justify-content: center;
+  }
+  .celular {
+    width: min(100%, 17rem);
+    padding: 0.6rem;
+    border-radius: 2.2rem 2.2rem 0 0;
+    background: #1b1f2a;
+    box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.25);
+    height: 22rem;
+    overflow: hidden;
+  }
+  .celular img {
+    display: block;
+    border-radius: 1.7rem 1.7rem 0 0;
+  }
+  @media (min-width: 56rem) {
+    .heroi {
+      grid-template-columns: 1.1fr 1fr;
+      padding: 4rem 4rem 0;
+    }
+    .heroi-texto {
+      justify-self: end;
+      padding-bottom: 7rem;
+    }
+    .celular {
+      height: 26rem;
+    }
+  }
+
+  .secao {
+    max-width: 75rem;
+    margin: 0 auto;
+    padding: 3.5rem 1rem 0;
+  }
+  .cabecalho {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .secao h2 {
+    font-size: 2rem;
+    font-weight: 500;
+    margin: 0 0 0.5rem;
+  }
+  .cabecalho p,
+  .sobre p {
+    color: var(--suave);
+    font-size: 1.2rem;
+    margin: 0;
+  }
+  .sobre {
+    max-width: 48rem;
+    text-align: center;
+  }
+
+  .cards {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: 1.5rem;
+  }
+  .card-borda {
+    padding: 2px;
+    border-radius: 12px;
+    background:
+      linear-gradient(90deg, rgb(253 228 165 / 0.45), rgb(187 199 205 / 0.45)),
+      linear-gradient(180deg, rgb(145 226 237 / 0.45), rgb(172 180 223 / 0.45));
+  }
+  .card {
+    height: 100%;
+    padding: 1.25rem;
+    border-radius: 10px;
+    background: var(--superficie);
+  }
+  .icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 10px;
+    margin-bottom: 0.75rem;
+  }
+  .icone svg {
+    fill: none;
+    stroke: var(--icone-traco);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .card h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1.15rem;
+  }
+  .card p {
+    margin: 0;
+    color: var(--suave);
+  }
+
+  .destaque {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+  .destaque-imagem {
+    display: flex;
+    justify-content: center;
+    padding: 2rem 1rem 0;
+    border-radius: 12px;
+    background: var(--icone-3);
+    height: 24rem;
+    overflow: hidden;
+  }
+  .destaque-imagem img {
+    width: min(100%, 16rem);
+    border-radius: 1rem 1rem 0 0;
+    box-shadow: 0 1rem 2rem rgb(0 0 0 / 0.2);
+  }
+  .destaque-texto h3 {
+    font-size: 1.8rem;
+    font-weight: 500;
+    margin: 0.5rem 0;
+  }
+  .destaque-texto p {
+    font-size: 1.15rem;
+    color: var(--suave);
+    margin: 0;
+  }
+  .etiqueta {
+    display: inline-block;
+    padding: 0.15rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid var(--borda);
+    font-size: 0.85rem;
+    color: var(--suave);
+  }
+  @media (min-width: 56rem) {
+    .destaque {
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+  }
+
+  .apps-titulo {
+    font-size: 1.4rem;
+    font-weight: 500;
+    margin: 3rem 0 1rem;
   }
   .apps {
     list-style: none;
     padding: 0;
+    margin: 0;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
     gap: 16px;
@@ -83,31 +392,76 @@ const apps = (await getCollection('apps')).sort(
     flex: none;
     border-radius: 12px;
   }
-  .app h3 {
+  .app h4 {
     margin: 0;
+    font-size: 1.1rem;
   }
   .app p {
-    margin: 4px 0;
+    margin: 4px 0 0;
+    color: var(--suave);
   }
   .links {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 16px;
-    align-items: center;
-  }
-  .loja {
-    background: var(--destaque);
-    color: var(--destaque-texto);
-    padding: 4px 12px;
-    border-radius: 999px;
-    text-decoration: none;
-    font-weight: 600;
+    gap: 4px 16px;
   }
   .em-breve {
-    color: var(--suave);
+    font-weight: 600;
+    color: var(--texto);
+  }
+
+  .passos {
+    list-style: none;
+    counter-reset: passo;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: 1.5rem;
+  }
+  .passos li {
+    counter-increment: passo;
+    padding: 1.25rem;
+    border-radius: 12px;
+    background: var(--superficie);
     border: 1px solid var(--borda);
-    padding: 2px 10px;
-    border-radius: 999px;
-    font-size: 0.9rem;
+  }
+  .passos li::before {
+    content: counter(passo);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--destaque);
+    color: var(--destaque-texto);
+    font-weight: 700;
+  }
+  .passos h3 {
+    margin: 0.75rem 0 0.25rem;
+    font-size: 1.15rem;
+  }
+  .passos p {
+    margin: 0;
+    color: var(--suave);
+  }
+
+  .faixa {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    border-radius: 20px;
+    background: var(--faixa);
+  }
+  .faixa p {
+    font-size: 1.2rem;
+    color: var(--suave);
+    margin: 0 0 1.5rem;
+  }
+  .faixa .acoes {
+    justify-content: center;
+  }
+  .telefone {
+    font-weight: 600;
   }
 </style>

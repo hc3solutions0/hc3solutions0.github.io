@@ -16,7 +16,7 @@ A Play Store exige que cada app tenha uma política de privacidade numa URL púb
 
 | Feature                              | Reason                                                                         |
 | ------------------------------------ | ------------------------------------------------------------------------------ |
-| Domínio próprio (ex.: hc3solutions.com.br) | Não pedido; o GitHub Pages permite configurar depois sem mudar o conteúdo |
+| Domínio próprio (ex.: hc3solutions.com.br) | Próximo passo (2026-12-17): CNAME na Cloudflare e domínio no Pages, só com o ok do usuário |
 | Formulário de contato ou de ideias   | Usuário marcou só "Sobre" e "Lista de apps"                                    |
 | Analytics, cookies e rastreamento    | O site não coleta dados; manter assim simplifica a própria política            |
 | Termos de uso dos apps               | A Play exige só a política de privacidade                                      |
@@ -92,6 +92,22 @@ A Play Store exige que cada app tenha uma política de privacidade numa URL púb
 
 ---
 
+### P2: Landing da software house (pendente de aprovação)
+
+**User Story**: Como visitante (cliente em potencial ou a Meta, na verificação do negócio), quero ver o que a HC3 Solutions faz, seus produtos e os dados legais da empresa, para confiar nela e entrar em contato.
+
+**Why P2**: A verificação do negócio na Meta (pré-requisito da issue sistema_veterinario#27, Embedded Signup) confere razão social, CNPJ, endereço e contato num site da empresa. Pedido do usuário em 2026-12-17: landing da software house no estilo da landing do Sakai (PrimeTek, MIT).
+
+**Acceptance Criteria**:
+
+1. The rodapé de todas as páginas SHALL mostrar razão social, CNPJ, endereço, cidade/UF, telefone e e-mail, iguais ao cartão CNPJ e ao cadastro na Meta. (SITE-10)
+2. The página inicial SHALL ter as seções Serviços, Produtos (com o Sistema Veterinário em destaque e a lista de apps), Como trabalhamos e Contato, além do topo com "Fale conosco" e do "Sobre"; sem depoimentos, logos de clientes ou números que não sejam verdade. (SITE-11)
+3. IF algum dado da empresa ainda estiver como "A PREENCHER" THEN `npm test` SHALL falhar e o site não SHALL ser publicado. (SITE-12)
+
+**Independent Test**: Abrir a página inicial no celular e no computador, nos temas claro e escuro, e ler os dados legais no rodapé.
+
+---
+
 ## Edge Cases
 
 - WHEN alguém abre um endereço que não existe THEN o site SHALL mostrar uma página 404 com link para a página inicial. (SITE-08)
@@ -112,8 +128,11 @@ A Play Store exige que cada app tenha uma política de privacidade numa URL púb
 | SITE-07        | P1: Publicação | Execute | Implemented |
 | SITE-08        | Edge case      | Execute | Implemented |
 | SITE-09        | Edge case      | Execute | Implemented |
+| SITE-10        | P2: Software house | Execute | Implemented (aguarda aprovação) |
+| SITE-11        | P2: Software house | Execute | Implemented (aguarda aprovação) |
+| SITE-12        | P2: Software house | Execute | Implemented (aguarda aprovação) |
 
-**Coverage:** 9 total, 9 mapped to the execution plan, 0 unmapped
+**Coverage:** 12 total, 12 mapped to the execution plan, 0 unmapped
 
 ---
 
@@ -177,3 +196,12 @@ Proof: run site | ✓ SITE-08 página 404 com link para o início
 
 **C10** - IF faltar um campo obrigatório THEN o build SHALL falhar nomeando o campo. (SITE-09)
 Proof: run apps | ✓ SITE-09 app sem campo obrigatório faz o build falhar nomeando o campo
+
+**C11** - The rodapé de todas as páginas SHALL mostrar os dados legais. (SITE-10)
+Proof: run site | ✓ SITE-10 rodapé de todas as páginas com razão social, CNPJ, endereço, telefone e e-mail
+
+**C12** - The página inicial SHALL ter serviços, produtos, como trabalhamos e contato. (SITE-11)
+Proof: run site | ✓ SITE-11 página inicial com serviços, produtos, como trabalhamos e contato
+
+**C13** - IF houver "A PREENCHER" THEN `npm test` SHALL falhar. (SITE-12)
+Proof: run site | ✓ SITE-12 nenhum "A PREENCHER" nas páginas geradas
