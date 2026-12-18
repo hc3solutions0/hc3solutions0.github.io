@@ -176,14 +176,14 @@ function verificarSiteReal() {
   // SITE-10: dados legais do cartão CNPJ no rodapé de todas as páginas.
   const empresa = readFileSync(join(RAIZ, 'src', 'empresa.ts'), 'utf8');
   const campo = (nome) => empresa.match(new RegExp(`${nome}: '([^']+)'`))?.[1] ?? '';
-  const legais = ['razaoSocial', 'cnpj', 'endereco', 'cidade', 'telefone', 'email'].map(campo);
+  const legais = ['razaoSocial', 'cnpj', 'endereco', 'cidade', 'email'].map(campo);
   const paginas = arquivosHtml(dist);
   const semLegais = paginas.filter((arquivo) => {
     const rodape = texto(ler(dist, arquivo).match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? '');
     return legais.some((valor) => valor === '' || !rodape.includes(valor));
   });
   checar(
-    'SITE-10 rodapé de todas as páginas com razão social, CNPJ, endereço, telefone e e-mail',
+    'SITE-10 rodapé de todas as páginas com razão social, CNPJ, endereço e e-mail',
     paginas.length > 0 && semLegais.length === 0,
     `sem os dados legais: ${semLegais.join(', ') || 'campo vazio em src/empresa.ts'}`,
   );

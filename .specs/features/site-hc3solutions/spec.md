@@ -100,7 +100,7 @@ A Play Store exige que cada app tenha uma política de privacidade numa URL púb
 
 **Acceptance Criteria**:
 
-1. The rodapé de todas as páginas SHALL mostrar razão social, CNPJ, endereço, cidade/UF, telefone e e-mail, iguais ao cartão CNPJ e ao cadastro na Meta. (SITE-10)
+1. The rodapé de todas as páginas SHALL mostrar razão social, CNPJ, endereço, cidade/UF e e-mail, iguais ao cartão CNPJ e ao cadastro na Meta; sem telefone (decisão do usuário, 2026-12-17: o número não vai para a página). (SITE-10)
 2. The página inicial SHALL ter as seções Serviços, Produtos (com o Sistema Veterinário em destaque e a lista de apps), Como trabalhamos e Contato, além do topo com "Fale conosco" e do "Sobre"; sem depoimentos, logos de clientes ou números que não sejam verdade. (SITE-11)
 3. IF algum dado da empresa ainda estiver como "A PREENCHER" THEN `npm test` SHALL falhar e o site não SHALL ser publicado. (SITE-12)
 
@@ -198,7 +198,7 @@ Proof: run site | ✓ SITE-08 página 404 com link para o início
 Proof: run apps | ✓ SITE-09 app sem campo obrigatório faz o build falhar nomeando o campo
 
 **C11** - The rodapé de todas as páginas SHALL mostrar os dados legais. (SITE-10)
-Proof: run site | ✓ SITE-10 rodapé de todas as páginas com razão social, CNPJ, endereço, telefone e e-mail
+Proof: run site | ✓ SITE-10 rodapé de todas as páginas com razão social, CNPJ, endereço e e-mail
 
 **C12** - The página inicial SHALL ter serviços, produtos, como trabalhamos e contato. (SITE-11)
 Proof: run site | ✓ SITE-11 página inicial com serviços, produtos, como trabalhamos e contato

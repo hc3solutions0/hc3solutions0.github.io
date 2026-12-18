@@ -10,6 +10,5 @@ export const EMPRESA = {
   cnpj: '46.379.464/0001-51',
   endereco: 'Rua José Pacheco, 226, Bosque, CEP 48970-000',
   cidade: 'Senhor do Bonfim/BA',
-  telefone: '(74) 9126-6060',
   email: 'hc3solutions0@gmail.com',
 } as const;
