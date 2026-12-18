@@ -16,7 +16,6 @@ A Play Store exige que cada app tenha uma política de privacidade numa URL púb
 
 | Feature                              | Reason                                                                         |
 | ------------------------------------ | ------------------------------------------------------------------------------ |
-| Domínio próprio (ex.: hc3solutions.com.br) | Próximo passo (2026-12-17): CNAME na Cloudflare e domínio no Pages, só com o ok do usuário |
 | Formulário de contato ou de ideias   | Usuário marcou só "Sobre" e "Lista de apps"                                    |
 | Analytics, cookies e rastreamento    | O site não coleta dados; manter assim simplifica a própria política            |
 | Termos de uso dos apps               | A Play exige só a política de privacidade                                      |
@@ -105,6 +104,8 @@ A Play Store exige que cada app tenha uma política de privacidade numa URL púb
 3. IF algum dado da empresa ainda estiver como "A PREENCHER" THEN `npm test` SHALL falhar e o site não SHALL ser publicado. (SITE-12)
 
 **Independent Test**: Abrir a página inicial no celular e no computador, nos temas claro e escuro, e ler os dados legais no rodapé.
+
+Domínio (2026-12-17, ok do usuário): o site responde em `https://hc3solutions.com.br` e `www`, por CNAME na Cloudflare (só DNS, sem proxy) para `hc3solutions0.github.io` e domínio próprio configurado no GitHub Pages; `hc3solutions0.github.io` redireciona para ele.
 
 ---
 

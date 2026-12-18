@@ -1,6 +1,6 @@
 # HC3 Solutions — site
 
-Site público da HC3 Solutions em <https://hc3solutions0.github.io>: página inicial e a política de privacidade de cada app.
+Site público da HC3 Solutions em <https://hc3solutions.com.br> (o endereço <https://hc3solutions0.github.io> redireciona para ele): página inicial e a política de privacidade de cada app.
 
 ## Adicionar um app
 
