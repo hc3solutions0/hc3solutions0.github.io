@@ -1,0 +1,113 @@
+---
+// Termos de uso do Sistema Veterinário, exigidos nas configurações do app na Meta (SITE-13).
+// Texto inicial, a revisar com quem cuida da parte jurídica.
+import Base from '../../layouts/Base.astro';
+import { EMPRESA } from '../../empresa';
+---
+
+<Base titulo="Termos de uso · Sistema Veterinário" descricao="Termos de uso do Sistema Veterinário.">
+  <article class="texto">
+    <h1>Termos de uso · Sistema Veterinário</h1>
+    <p class="atualizado">Última atualização: 18/12/2026</p>
+    <p>
+      Estes termos valem para as clínicas veterinárias que usam o Sistema Veterinário, oferecido pela
+      {EMPRESA.razaoSocial} (CNPJ {EMPRESA.cnpj}), aqui chamada de HC3 Solutions. Texto inicial, a
+      revisar com quem cuida da parte jurídica.
+    </p>
+
+    <h2>1. O serviço</h2>
+    <p>
+      O Sistema Veterinário faz a triagem dos pedidos de atendimento que chegam pelo WhatsApp da
+      clínica, encaminha o caso aos veterinários dela e guarda o prontuário dos animais num app
+      web. A triagem não substitui uma consulta veterinária.
+    </p>
+
+    <h2>2. Conta da clínica</h2>
+    <p>
+      A clínica é cadastrada com CNPJ e um responsável técnico. O proprietário da clínica cadastra a
+      equipe e responde pelo uso das contas dela. Cada pessoa usa a própria conta e mantém a senha
+      em sigilo.
+    </p>
+
+    <h2>3. WhatsApp da clínica</h2>
+    <ul>
+      <li>
+        A clínica conecta um número de WhatsApp próprio, dedicado ao bot, pela API oficial da Meta,
+        e autoriza a plataforma a receber e responder mensagens nesse número em nome dela.
+      </li>
+      <li>
+        A conta do WhatsApp Business pertence à clínica. Eventuais cobranças da Meta pelo uso do
+        WhatsApp são de responsabilidade da clínica.
+      </li>
+      <li>
+        A clínica segue as políticas do WhatsApp Business e da Meta. A plataforma não envia
+        propaganda e só responde a conversas iniciadas pelo tutor.
+      </li>
+    </ul>
+
+    <h2>4. Responsabilidades da clínica</h2>
+    <ul>
+      <li>
+        Ser a controladora dos dados dos seus clientes e pacientes, nos termos da LGPD, e atender os
+        pedidos dos titulares.
+      </li>
+      <li>
+        Manter corretos os dados da clínica, da equipe e as configurações do bot (horário, contato
+        de emergência e sinais de emergência).
+      </li>
+      <li>
+        Exercer a medicina veterinária conforme as normas do Conselho Federal de Medicina
+        Veterinária, inclusive nos atendimentos a distância.
+      </li>
+    </ul>
+
+    <h2>5. Responsabilidades da HC3 Solutions</h2>
+    <ul>
+      <li>
+        Tratar os dados só para prestar o serviço, como operadora, conforme a
+        <a href="/sistema-veterinario/privacidade">política de privacidade</a>.
+      </li>
+      <li>Manter o serviço funcionando com cuidado razoável, com cópias de segurança dos dados.</li>
+      <li>Avisar a clínica sobre mudanças relevantes no serviço e nestes termos.</li>
+    </ul>
+
+    <h2>6. Disponibilidade e limites</h2>
+    <p>
+      O serviço depende de terceiros, como a Meta (WhatsApp) e provedores de servidores, e pode ter
+      interrupções. A HC3 Solutions não responde por decisões clínicas, que cabem sempre ao
+      veterinário, nem por falhas de serviços de terceiros.
+    </p>
+
+    <h2>7. Encerramento</h2>
+    <p>
+      A clínica pode encerrar o uso a qualquer momento e desconectar o WhatsApp no app. Antes de
+      excluir os dados, a HC3 Solutions entrega uma cópia dos prontuários, que a clínica deve
+      guardar pelo prazo legal. Veja as <a href="/sistema-veterinario/exclusao-de-dados"
+        >instruções de exclusão de dados</a
+      >.
+    </p>
+
+    <h2>8. Foro e contato</h2>
+    <p>
+      Estes termos seguem a lei brasileira, com foro na comarca de Senhor do Bonfim/BA. Dúvidas:
+      <a href={`mailto:${EMPRESA.email}`}>{EMPRESA.email}</a>.
+    </p>
+  </article>
+</Base>
+
+<style>
+  .texto {
+    max-width: 45rem;
+  }
+  h1 {
+    font-size: 1.75rem;
+    line-height: 1.25;
+  }
+  h2 {
+    font-size: 1.2rem;
+    margin-top: 2rem;
+  }
+  .atualizado {
+    color: var(--suave);
+  }
+</style>

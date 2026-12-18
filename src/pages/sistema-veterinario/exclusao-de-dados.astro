@@ -1,0 +1,62 @@
+---
+// Instruções de exclusão de dados do Sistema Veterinário, exigidas nas configurações do app na Meta
+// (SITE-13).
+import Base from '../../layouts/Base.astro';
+import { EMPRESA } from '../../empresa';
+---
+
+<Base
+  titulo="Exclusão de dados · Sistema Veterinário"
+  descricao="Como pedir a exclusão dos seus dados no Sistema Veterinário."
+>
+  <article class="texto">
+    <h1>Exclusão de dados · Sistema Veterinário</h1>
+    <p>
+      O Sistema Veterinário guarda dados em nome das clínicas veterinárias que o usam. Veja como
+      pedir a exclusão.
+    </p>
+
+    <h2>Se você é tutor</h2>
+    <ol>
+      <li>
+        Peça a exclusão à clínica que atendeu você, pelo WhatsApp ou pelos contatos dela. A clínica
+        é a responsável pelos seus dados.
+      </li>
+      <li>
+        Se preferir, escreva para <a href={`mailto:${EMPRESA.email}`}>{EMPRESA.email}</a> com o
+        assunto "Exclusão de dados", informando o seu nome, o número de WhatsApp usado e a clínica.
+        Encaminhamos o pedido à clínica e respondemos em até 15 dias.
+      </li>
+    </ol>
+    <p>
+      Excluímos o seu nome, o seu telefone e as conversas da triagem. O prontuário do animal pode
+      precisar ser mantido por pelo menos 5 anos depois do último atendimento, como exige a
+      regulamentação do Conselho Federal de Medicina Veterinária; nesse caso ele fica guardado só
+      para essa finalidade e é excluído depois do prazo.
+    </p>
+
+    <h2>Se você é uma clínica</h2>
+    <p>
+      O proprietário da clínica pode desconectar o WhatsApp no app a qualquer momento. Para encerrar
+      o uso e excluir os dados da clínica, escreva para
+      <a href={`mailto:${EMPRESA.email}`}>{EMPRESA.email}</a>. Antes da exclusão, entregamos uma
+      cópia dos prontuários, que a clínica deve guardar pelo prazo legal.
+    </p>
+
+    <p><a href="/sistema-veterinario/privacidade">Política de privacidade do Sistema Veterinário</a></p>
+  </article>
+</Base>
+
+<style>
+  .texto {
+    max-width: 45rem;
+  }
+  h1 {
+    font-size: 1.75rem;
+    line-height: 1.25;
+  }
+  h2 {
+    font-size: 1.2rem;
+    margin-top: 2rem;
+  }
+</style>

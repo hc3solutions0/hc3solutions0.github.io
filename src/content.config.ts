@@ -26,6 +26,8 @@ const apps = defineCollection({
     atualizadoEm: z.coerce.date(),
     // Ordem na lista da página inicial.
     ordem: z.number().int().default(0),
+    // false: só a política vai ao ar, sem cartão em "Nossos apps" (produto com destaque próprio).
+    lista: z.boolean().default(true),
   }),
 });
 

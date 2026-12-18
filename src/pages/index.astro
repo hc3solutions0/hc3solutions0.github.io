@@ -7,7 +7,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { EMPRESA } from '../empresa';
 
-const apps = (await getCollection('apps')).sort(
+const apps = (await getCollection('apps', (app) => app.data.lista)).sort(
   (a, b) => a.data.ordem - b.data.ordem || a.data.nome.localeCompare(b.data.nome, 'pt-BR'),
 );
 

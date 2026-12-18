@@ -200,6 +200,23 @@ function verificarSiteReal() {
   // SITE-12: nenhum dado pendente chega ao site publicado.
   const pendentes = paginas.filter((arquivo) => ler(dist, arquivo).includes('A PREENCHER'));
   checar('SITE-12 nenhum "A PREENCHER" nas páginas geradas', pendentes.length === 0, `pendente em: ${pendentes.join(', ')}`);
+  // SITE-13: páginas do Sistema Veterinário exigidas pelo app da Meta, sem cartão em "Nossos apps".
+  const vet = {
+    privacidade: texto(ler(dist, 'sistema-veterinario/privacidade/index.html')),
+    termos: texto(ler(dist, 'sistema-veterinario/termos/index.html')),
+    exclusao: texto(ler(dist, 'sistema-veterinario/exclusao-de-dados/index.html')),
+  };
+  checar(
+    'SITE-13 política, termos e exclusão de dados do Sistema Veterinário',
+    vet.privacidade.includes('WhatsApp e Meta') &&
+      vet.privacidade.includes('controladora') &&
+      vet.termos.includes('Termos de uso · Sistema Veterinário') &&
+      vet.termos.includes('cobranças da Meta') &&
+      vet.exclusao.includes('Se você é tutor') &&
+      vet.exclusao.includes('Se você é uma clínica') &&
+      !inicioHtml.includes('data-app="sistema-veterinario"'),
+    'falta alguma página ou o Sistema Veterinário apareceu como cartão de app',
+  );
 }
 
 const APP_PUBLICADO = `---

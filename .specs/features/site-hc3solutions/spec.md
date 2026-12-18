@@ -102,6 +102,7 @@ A Play Store exige que cada app tenha uma política de privacidade numa URL púb
 1. The rodapé de todas as páginas SHALL mostrar razão social, CNPJ, endereço, cidade/UF e e-mail, iguais ao cartão CNPJ e ao cadastro na Meta; sem telefone (decisão do usuário, 2026-12-17: o número não vai para a página). (SITE-10)
 2. The página inicial SHALL ter as seções Serviços, Produtos (com o Sistema Veterinário e o Controle de Estoque em destaque e a lista de apps), Como trabalhamos e Contato, além do topo com "Fale conosco" e do "Sobre"; sem depoimentos, logos de clientes ou números que não sejam verdade. (SITE-11)
 3. IF algum dado da empresa ainda estiver como "A PREENCHER" THEN `npm test` SHALL falhar e o site não SHALL ser publicado. (SITE-12)
+4. The site SHALL publicar, para o app de produção da Meta (sistema_veterinario#27), a política de privacidade em `/sistema-veterinario/privacidade` (com o uso do WhatsApp e os papéis de controladora e operadora), os termos de uso em `/sistema-veterinario/termos` e as instruções de exclusão de dados em `/sistema-veterinario/exclusao-de-dados`; o Sistema Veterinário não ganha cartão em "Nossos apps" (`lista: false`), porque já tem destaque. (SITE-13)
 
 **Independent Test**: Abrir a página inicial no celular e no computador, nos temas claro e escuro, e ler os dados legais no rodapé.
 
@@ -132,8 +133,9 @@ Domínio (2026-12-17, ok do usuário): o site responde em `https://hc3solutions.
 | SITE-10        | P2: Software house | Execute | Implemented (aguarda aprovação) |
 | SITE-11        | P2: Software house | Execute | Implemented (aguarda aprovação) |
 | SITE-12        | P2: Software house | Execute | Implemented (aguarda aprovação) |
+| SITE-13        | P2: Software house | Execute | Implemented (aguarda aprovação) |
 
-**Coverage:** 12 total, 12 mapped to the execution plan, 0 unmapped
+**Coverage:** 13 total, 13 mapped to the execution plan, 0 unmapped
 
 ---
 
@@ -206,3 +208,6 @@ Proof: run site | ✓ SITE-11 página inicial com serviços, produtos, como trab
 
 **C13** - IF houver "A PREENCHER" THEN `npm test` SHALL falhar. (SITE-12)
 Proof: run site | ✓ SITE-12 nenhum "A PREENCHER" nas páginas geradas
+
+**C14** - The site SHALL publicar política, termos e exclusão de dados do Sistema Veterinário, sem cartão de app. (SITE-13)
+Proof: run site | ✓ SITE-13 política, termos e exclusão de dados do Sistema Veterinário
