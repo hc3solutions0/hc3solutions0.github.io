@@ -2,12 +2,12 @@
 nome: Sistema Veterinário
 frase: Triagem pelo WhatsApp da clínica, distribuição do caso ao veterinário de plantão e prontuário no celular.
 icone: /apps/sistema-veterinario.svg
-atualizadoEm: 2026-12-18
+atualizadoEm: 2026-12-19
 ordem: 2
 lista: false
 ---
 
-Esta política explica como o **Sistema Veterinário**, da HC3 Solutions, trata os dados de tutores, animais e equipes das clínicas veterinárias que usam a plataforma. Texto inicial, a revisar com quem cuida da parte jurídica.
+Esta política explica como o **Sistema Veterinário**, da HC3 Solutions, trata os dados de tutores, animais e equipes das clínicas veterinárias que usam a plataforma.
 
 ## Quem somos e quem é responsável pelos dados
 
@@ -31,7 +31,7 @@ Só para o atendimento do animal: fazer a triagem, encaminhar o caso a um veteri
 
 ## Com quem compartilhamos
 
-Os dados ficam com a clínica que o tutor procurou e com os veterinários dela. As mensagens passam pelo WhatsApp (Meta) e os dados ficam em provedores de servidores e de armazenamento contratados pela HC3 Solutions. Não vendemos dados.
+Os dados ficam com a clínica que o tutor procurou e com os veterinários dela. As mensagens passam pelo WhatsApp (Meta) e os dados ficam em provedores contratados pela HC3 Solutions: **Neon** (banco de dados) e **Cloudflare** (arquivos, cópias de segurança e rede). Esses provedores só tratam os dados para prestar o serviço, e parte desse tratamento pode ocorrer fora do Brasil. Não vendemos dados.
 
 ## Por quanto tempo guardamos
 
